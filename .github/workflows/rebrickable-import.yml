@@ -2,7 +2,9 @@ name: Rebrickable catalog import
 
 on:
   schedule:
-    - cron: "0 3 * * 1" # Mondays 03:00 UTC
+    # Mondays and Thursdays, 03:00 UTC. Supabase pauses a free project after
+    # about a week without activity, so a weekly run is too close to the edge.
+    - cron: "0 3 * * 1,4"
   workflow_dispatch: {}
 
 jobs:
