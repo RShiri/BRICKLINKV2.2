@@ -29,6 +29,9 @@ Do the following in the Supabase dashboard (Settings → Database / API):
 
 - Never commit passwords, API keys, or project-specific connection strings.
 - Python (Streamlit) reads secrets from `st.secrets` / `.streamlit/secrets.toml` (gitignored).
+- The Streamlit admin password is `ADMIN_PASSWORD` (a top-level secret in Streamlit
+  Cloud, or an environment variable). There is no default: until it is set,
+  admin mode is off. The old default is in git history, so choose a new one.
 - Python (ETL) reads `DATABASE_URL` from the environment (see `etl/.env.example`).
 - Next.js reads `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`
   from `web/.env.local` (gitignored; template in `web/.env.example`).

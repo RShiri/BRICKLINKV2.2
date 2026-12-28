@@ -6,6 +6,7 @@ import time
 import logging
 from datetime import datetime, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from admin_auth import admin_password_configured, check_admin_password
 from database import Database
 from pricing_engine import PriceAnalyzer
 from scraper import BrickLinkScraper
@@ -723,12 +724,15 @@ if st.session_state.user_role is None:
 if st.session_state.user_role == "admin" and not st.session_state.admin_authenticated:
     st.title("🔐 Admin Authentication")
     
+    if not admin_password_configured():
+        st.warning("Admin mode is off: set ADMIN_PASSWORD in the app's secrets to turn it on.")
+
     password = st.text_input("Enter Admin Password", type="password", key="admin_password")
     
     col1, col2 = st.columns([1, 3])
     with col1:
         if st.button("🔓 Unlock"):
-            if password == os.getenv("ADMIN_PASSWORD", "7399"):
+            if check_admin_password(password):
                 st.session_state.admin_authenticated = True
                 st.success("✅ Access granted!")
                 time.sleep(0.5)

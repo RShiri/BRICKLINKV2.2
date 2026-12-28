@@ -36,7 +36,20 @@ def get_database_url() -> str:
 
 @contextmanager
 def connect():
-    conn = psycopg2.connect(get_database_url())
+    url = get_database_url()
+    try:
+        conn = psycopg2.connect(url)
+    except psycopg2.OperationalError as exc:
+        # What Supabase's pooler answers when the project behind the URL is
+        # paused or deleted. The raw error reads like a wrong username.
+        if "tenant" in str(exc).lower() and "not found" in str(exc).lower():
+            raise SystemExit(
+                "Supabase does not know this project: it is paused or "
+                "deleted. Restore it in the Supabase dashboard, or point the "
+                "DATABASE_URL secret at a new project and run the 'Database "
+                "setup' workflow."
+            ) from exc
+        raise
     try:
         yield conn
         conn.commit()
