@@ -34,3 +34,6 @@ web/playwright-report/
 # ETL artifacts
 etl/.cache/
 *.csv.gz
+
+# BrickEconomy exports list what is owned.
+BrickEconomy-Sets*.csv
